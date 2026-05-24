@@ -1,0 +1,135 @@
+/* --- Глобальні стилі --- */
+:root {
+    --primary-color: #0056b3; /* Основний синій колір */
+    --accent-color: #007bff; /* Акцентний синій колір */
+    --text-color: #333333;
+    --border-color: #007bff; /* Синє забарвлення рамок */
+    --number-color: #c0c0c0; /* Світло-сірий для великих цифр */
+    --card-shadow-mobile: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+.page-body {
+    background-color: #f4f7f6; /* Дуже світлий сірий фон сторінки */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 30px;
+}
+
+/* --- Головний заголовок --- */
+.main-title {
+    text-align: center;
+    margin-bottom: 40px;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* --- Контейнер сітки --- */
+/* font-size: 0 прибирає невидимі пробіли між inline-block */
+.process-container {
+    max-width: 1000px; 
+    margin: 0 auto;
+    font-size: 0; 
+    border: 1px solid var(--border-color); /* Синя зовнішня рамка */
+}
+
+/* --- Налаштування блоків --- */
+.process-box {
+    display: inline-block; 
+    vertical-align: top;
+    width: 50%; /* Дві колонки на великих екранах */
+    height: 40vh; /* Висота 40% від висоти вікна (vh) */
+    min-height: 250px;
+    font-size: 16px; /* Повертаємо розмір шрифту тексту */
+    padding: 30px 20px 20px 70px; /* Великий лівий відступ для цифр */
+    border-right: 1px solid var(--border-color); /* Синє внутрішнє забарвлення */
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* --- Логіка прибирання рамок (nth-child) --- */
+.process-box:nth-child(2),
+.process-box:nth-child(4) {
+    border-right: none; /* У правих блоків прибираємо праву межу */
+}
+
+.process-box:nth-child(3),
+.process-box:nth-child(4) {
+    border-bottom: none; /* У нижніх блоків прибираємо нижню межу */
+}
+
+/* --- Заголовки блоків та Цифри --- */
+.box-title {
+    position: relative;
+    font-size: 1.2rem;
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: var(--text-color);
+    font-weight: 600;
+}
+
+/* Псевдоелемент для великих світло-сірих цифр */
+.box-title::before {
+    content: attr(data-step); /* Беремо цифру з атрибута data-step */
+    position: absolute;
+    left: -60px; /* Виносимо цифру глибоко вліво */
+    top: -15px; /* Трохи піднімаємо */
+    font-size: 3rem; /* Дуже великий шрифт цифр */
+    color: var(--number-color);
+    font-weight: 700;
+    opacity: 0.6; /* Легка прозорість */
+}
+
+/* --- Списки --- */
+.box-list {
+    list-style: none; /* Без стандартних маркерів */
+    padding: 0;
+    margin: 0;
+}
+
+.box-list li {
+    position: relative;
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+    color: var(--text-color);
+}
+
+/* Псевдоелемент для заміни маркерів на дефіси */
+.box-list li::before {
+    content: "–"; /* Довгий дефіс */
+    position: absolute;
+    left: -20px;
+    color: var(--accent-color);
+}
+
+/* Кожен парний елемент списку робимо синім */
+.box-list li:nth-child(even) {
+    color: var(--accent-color);
+}
+
+/* --- Адаптивність (мобільні пристрої) --- */
+@media (max-width: 768px) {
+    .page-body {
+        padding: 20px;
+    }
+
+    .process-container {
+        border: none; /* Прибираємо межу контейнера */
+    }
+
+    .process-box {
+        display: block; /* Кожен блок займає окремий рядок */
+        width: 100%;
+        height: auto; /* Автоматична висота на мобільних */
+        min-height: 0;
+        margin-bottom: 25px; /* Відступ між картками */
+        padding: 30px 20px 20px 70px;
+        background-color: #ffffff; /* Білий фон картки */
+        border: none; /* Прибираємо старі межі сітки */
+        box-shadow: var(--card-shadow-mobile); /* Легка тінь картки */
+        border-radius: 8px; /* Округлені кути */
+    }
+}
